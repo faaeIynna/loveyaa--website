@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Kupon Jangan Marah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:
+    linear-gradient(135deg,#ffd4e5,#fff1f6);
+    position:relative;
+}
+
+/* BACKGROUND HEART */
+.bg-heart{
+    position:absolute;
+    font-size:20px;
+    color:#ff8eb1;
+    animation:fall linear infinite;
+    opacity:0.6;
+    user-select:none;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+/* COUPON */
+.coupon{
+    width:90%;
+    max-width:760px;
+    background:#fff8fb;
+    border:4px dashed #ff8eb1;
+    border-radius:35px;
+    padding:45px 35px;
+    position:relative;
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.12);
+    animation:floatCard 4s ease-in-out infinite;
+    overflow:hidden;
+}
+
+@keyframes floatCard{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* TICKET HOLES */
+.coupon::before,
+.coupon::after{
+    content:"";
+    position:absolute;
+    width:55px;
+    height:55px;
+    background:#ffd4e5;
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.coupon::before{
+    left:-28px;
+}
+
+.coupon::after{
+    right:-28px;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:4rem;
+    color:#ff4f87;
+    margin-bottom:15px;
+    text-shadow:0 5px 15px rgba(255,79,135,0.25);
+}
+
+/* SUBTEXT */
+.desc{
+    text-align:center;
+    color:#9f5c74;
+    line-height:1.8;
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+/* BUTTON */
+.btn{
+    display:block;
+    margin:auto;
+    border:none;
+    padding:15px 38px;
+    border-radius:50px;
+    background:#ff5c92;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:
+    0 8px 20px rgba(255,92,146,0.35);
+}
+
+.btn:hover{
+    transform:scale(1.07);
+    background:#ff3d7d;
+}
+
+/* MESSAGE */
+.message{
+    text-align:center;
+    margin-top:25px;
+    color:#ff4f87;
+    font-size:1.3rem;
+    opacity:0;
+    transition:0.5s;
+}
+
+.message.show{
+    opacity:1;
+}
+
+/* COUPLE IMAGE */
+.couple-img{
+    position:absolute;
+    bottom:15px;
+    right:18px;
+    width:140px;
+    border-radius:22px;
+    border:3px solid white;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.18);
+
+    filter:
+    drop-shadow(0 0 15px rgba(255,105,180,0.5));
+
+    animation:floaty 3s ease-in-out infinite;
+}
+
+@keyframes floaty{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* FLOATING EMOJI */
+.float-love{
+    position:absolute;
+    pointer-events:none;
+    animation:up 4s linear forwards;
+}
+
+@keyframes up{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-180px) scale(1.8);
+        opacity:0;
+    }
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    .title{
+        font-size:2.8rem;
+    }
+
+    .coupon{
+        padding:35px 20px 130px;
+    }
+
+    .couple-img{
+        width:120px;
+        right:50%;
+        transform:translateX(50%);
+        bottom:15px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND HEARTS -->
+<script>
+for(let i=0;i<12;i++){
+
+    const heart=document.createElement('div');
+
+    heart.classList.add('bg-heart');
+    heart.innerHTML='💖';
+
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.animationDuration=(Math.random()*5+5)+'s';
+    heart.style.fontSize=(Math.random()*25+15)+'px';
+    heart.style.opacity=Math.random();
+
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- COUPON -->
+<div class="coupon">
+
+    <h1 class="title">jangan marah</h1>
+
+    <p class="desc">
+        Kupon ini berlaku untuk:
+        <br>
+        ngilangin mawah,
+        ngurangin betmut!, dan
+        memperbaiki suasana hati cengku 
+        <br><br>
+        adek minta maaf yaa 💖
+    </p>
+
+    <button class="btn" onclick="showLove()">
+        Klaim Kupon 💌
+    </button>
+
+    <div class="message" id="msg">
+        kalau jelek kamu jelas gak boleh, marah-marah!
+    </div>
+
+    <!-- FOTO KALIAN -->
+    <img src="IMG_8513.PNG" class="couple-img">
+
+</div>
+
+<script>
+
+function showLove(){
+
+    document
+    .getElementById('msg')
+    .classList.add('show');
+
+    for(let i=0;i<8;i++){
+
+        const love=document.createElement('div');
+
+        love.classList.add('float-love');
+
+        const emojis=[
+            '💖',
+            '💗',
+            '💕',
+            '💞',
+            '✨'
+        ];
+
+        love.innerHTML=
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        love.style.left=
+        Math.random()*window.innerWidth+'px';
+
+        love.style.top=
+        Math.random()*window.innerHeight+'px';
+
+        love.style.fontSize=
+        (Math.random()*25+20)+'px';
+
+        document.body.appendChild(love);
+
+        setTimeout(()=>{
+            love.remove();
+        },4000);
+    }
+}
+</script>
+
+</body>
+</html>
